@@ -24,7 +24,7 @@ and Tailwind CSS v4.
 ## Key implementation notes
 
 - **Brand assets & icons:**
-  - `public/logo.png` — trimmed from `assets/logo_big.png` (`1495×547` RGBA). Rendered on a crisp white panel in dark mode and in the dark footer.
+  - `public/logo.png` — trimmed from `assets/logo_big.png` (`1495×547` RGBA, pure orange `#FD5400` on transparent background). Floats directly without a boxy white panel on both light and dark themes (per user feedback overriding `CLIENT.md` §3).
   - `src/app/favicon.ico` — multi-size `.ico` (`16, 24, 32, 48, 64, 128, 256 px`), `src/app/icon.png` (`512×512`), and `src/app/apple-icon.png` (`180×180`, white background), all generated from `assets/logo_small_for_animation.png`.
   - `public/ceo-david-smith.png` — resized (`800×800`) from `assets/ceo_david_smith.png` as an approved exception to `CLIENT.md` §8 for the `/about` message from David Smith.
 - **Theme system:** Light (`#FFFFFF`, soft `#FFF6F0`, ink `#17171A`) and dark (`#0F0F12`, card `#1A1A1F`, text `#F4F4F5`) with brand orange `#FD5200` / `#FD6101`. Defaults to `prefers-color-scheme`, persists in `localStorage` (`orange-industries-theme`), and applies via an inline pre-paint script in `src/app/layout.tsx` to prevent theme flash. Icon-only Sun/Moon toggle (`aria-label`, zero visible text) stays visible on desktop and mobile outside the drawer.

@@ -55,14 +55,14 @@ export function GlobeGallery({ images }: GlobeGalleryProps) {
   const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const angleRef = useRef(20);
   const dragRef = useRef({ active: false, startX: 0, startAngle: 20, moved: false });
-  const dimsRef = useRef<Dims>({ radius: 258, cardW: 136, cardH: 170 });
+  const dimsRef = useRef<Dims>({ radius: 232, cardW: 128, cardH: 160 });
   const isVisibleRef = useRef(true);
   const isTabVisibleRef = useRef(true);
   const isAutoRef = useRef(true);
 
-  const [manualPaused, setManualPaused] = useState(false);
-  const isAuto = !prefersReducedMotion && !manualPaused;
-  const [dims, setDims] = useState<Dims>({ radius: 258, cardW: 136, cardH: 170 });
+  const [manualToggle, setManualToggle] = useState<boolean | null>(null);
+  const isAuto = manualToggle !== null ? manualToggle : !prefersReducedMotion;
+  const [dims, setDims] = useState<Dims>({ radius: 232, cardW: 128, cardH: 160 });
 
   const applyTransforms = useCallback(() => {
     const currentDims = dimsRef.current;
@@ -145,7 +145,7 @@ export function GlobeGallery({ images }: GlobeGalleryProps) {
         isTabVisibleRef.current &&
         !dragRef.current.active
       ) {
-        angleRef.current = (angleRef.current + dt * 13) % 360;
+        angleRef.current = (angleRef.current + dt * 22) % 360;
         applyTransforms();
       }
       rafId = requestAnimationFrame(tick);
@@ -161,21 +161,17 @@ export function GlobeGallery({ images }: GlobeGalleryProps) {
 
   return (
     <div className="w-full">
-      <div className="mb-4 flex items-center justify-end">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xs font-semibold tracking-wide text-muted uppercase">
+          Drag horizontally to spin · Click any image to view products
+        </p>
         <button
           type="button"
-          onClick={() => setManualPaused((prev) => !prev)}
-          disabled={prefersReducedMotion}
-          className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface px-4 py-2 text-xs font-bold tracking-wide text-foreground uppercase transition-colors hover:border-brand hover:bg-brand-soft hover:text-brand-text disabled:cursor-not-allowed disabled:opacity-60"
+          onClick={() => setManualToggle(!isAuto)}
+          className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface px-4 py-2 text-xs font-bold tracking-wide text-foreground uppercase transition-colors hover:border-brand hover:bg-brand-soft hover:text-brand-text"
         >
           {isAuto ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
-          <span>
-            {prefersReducedMotion
-              ? "Reduced motion"
-              : isAuto
-                ? "Pause rotation"
-                : "Resume rotation"}
-          </span>
+          <span>{isAuto ? "Pause rotation" : "Spin globe"}</span>
         </button>
       </div>
 
