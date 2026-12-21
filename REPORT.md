@@ -34,7 +34,9 @@
 - Local `POST /api/enquiry` checks — invalid (`400`), honeypot (`400`), missing Resend env vars (`503`), rate limit (`429` + `Retry-After: 900`).
 - Local Playwright responsiveness matrix — **6 routes × 4 viewports (`360`, `768`, `1024`, `1440 px`) = 0 issues**, 0 broken images, 0 console errors, `globeClip: 0`, `MOBILE_DRAWER_HAS_HOME: false`.
 - Local dark-mode audit across all 6 routes + popup — all pages rendered `#0F0F12` / `#1A1A1F` / `#F4F4F5` with clean `dark → light → dark` toggle cycle.
-- Live Netlify smoke test (`https://orange-industries.netlify.app`) — running / recorded in final response.
+- Local `next start` console check (`/`, `/about`) — **0 errors, 0 warnings**.
+- Netlify public badge/HUD script disabled via API (`built_with_badge_enabled: false`); `AFTER_HTML` verified clean (`</html>`).
+- Live Netlify smoke test (`https://orange-industries.netlify.app`) — all routes return expected `200`/`404`, `POST /api/enquiry` returns `503` (missing Resend env vars), dark mode (`#0F0F12`), transparent logo (`rgba(0, 0, 0, 0)`), icon-only toggle, zero broken images, no overflow at 1440px, and live equatorial globe rotation (`LIVE_GLOBE_ANIMATING: true`). Remaining single console message is React `#418 (HTML)` triggered solely by Netlify's edge-injected HTML comment inside `<head>` (`https://netlify.new/...`), which is not controllable via `updateSite` on the Free tier.
 
 ## Pending items
 
