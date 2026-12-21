@@ -29,9 +29,9 @@ and Tailwind CSS v4.
   - `public/ceo-david-smith.png` — resized (`800×800`) from `assets/ceo_david_smith.png` as an approved exception to `CLIENT.md` §8 for the `/about` message from David Smith.
 - **Theme system:** Light (`#FFFFFF`, soft `#FFF6F0`, ink `#17171A`) and dark (`#0F0F12`, card `#1A1A1F`, text `#F4F4F5`) with brand orange `#FD5200` / `#FD6101`. Defaults to `prefers-color-scheme`, persists in `localStorage` (`orange-industries-theme`), and applies via an inline pre-paint script in `src/app/layout.tsx` to prevent theme flash. Icon-only Sun/Moon toggle (`aria-label`, zero visible text) stays visible on desktop and mobile outside the drawer.
 - **Navbar:** Sticky, logo links to `/`, **About, Products, Services, Contact**, theme toggle, **Enquire** button, and accessible mobile drawer. **No "Home" link** on desktop or mobile.
-- **Enquiry popup & form:** Shared `EnquiryForm` component for both the popup and `/contact`. Auto-opens ~1.5 s after first landing, once per `sessionStorage` session, never on `/contact` or 404. Focus trap, body scroll lock, Esc/backdrop/close button dismissal, and focus restoration. Client + server Zod validation, honeypot rejection (`400`), in-memory rate limit (`5` requests / `15 min` per IP → `429`), and Resend delivery. Never reports success unless Resend confirms delivery with a message ID.
+- **Enquiry popup:** Auto-opens ~1.5 s after first landing, once per `sessionStorage` session, never on `/contact` or 404. Focus trap, body scroll lock, Esc/backdrop/close button dismissal, and focus restoration. Leads directly to the Google Form configured in `siteConfig.googleFormUrl` (`TODO:` placeholder until provided; falls back cleanly to `/contact` until set). `/contact` keeps the inline `EnquiryForm` (`POST /api/enquiry` with Zod validation, honeypot, rate limiting, and Resend delivery).
 - **3D Product Globe:** Single 3D animation on `/`, adapted from [`Anish29801/3d_animations`](https://github.com/Anish29801/3d_animations) at commit `0800dc0` (`GlobeGallery.tsx` + `GalleryImage`). Uses CSS 3D transforms updated via refs (no React re-render per frame), `IntersectionObserver` + `visibilitychange` pause, `prefers-reduced-motion` support, `touch-action: pan-y`, brand colors, both themes, and click-to-navigate to `/products`. `three` was removed from `package.json`.
-- **Images:** All 16 content photos in `src/content/images.ts` load from `images.unsplash.com`, returned HTTP 200 (`image/jpeg`), and were visually verified on a contact sheet against their industrial subjects.
+- **Images:** All content photos in `src/content/images.ts` load from `images.unsplash.com`, returned HTTP 200 (`image/jpeg`), and were visually verified on a contact sheet as exterior building/property photographs (keeping `public/logo.png`, favicon/icons, and `public/ceo-david-smith.png` unchanged).
 
 ## Run locally
 
@@ -79,6 +79,7 @@ project environment variables before expecting live enquiry emails to deliver.
 Unknown client facts in [`src/content/site.ts`](./src/content/site.ts) (contact links
 and social icons with `TODO:` values are automatically hidden in the UI):
 
+- `TODO:` Google Form URL for the enquiry popup (`googleFormUrl` in `src/content/site.ts`)
 - `TODO:` Company founding year and verified history milestones
 - `TODO:` Physical street address and Google Maps embed URL (`contact.address`, `contact.mapEmbedUrl`)
 - `TODO:` Public phone number (`contact.phone`)

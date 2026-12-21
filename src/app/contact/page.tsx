@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import { EnquiryForm } from "@/components/enquiry/EnquiryForm";
 import { industrialImages } from "@/content/images";
 import { isTodo, siteConfig } from "@/content/site";
@@ -59,15 +59,36 @@ export default function ContactPage() {
 
           {/* Contact details, image, and map area */}
           <div className="space-y-6 lg:col-span-5">
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border bg-surface">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border bg-surface">
               <Image
                 src={industrialImages.logisticsAisle.url}
                 alt={industrialImages.logisticsAisle.alt}
                 fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
+                sizes="(max-width: 1024px) 100vw, 42vw"
                 className="object-cover"
               />
             </div>
+
+            {!isTodo(siteConfig.googleFormUrl) && (
+              <div className="rounded-2xl border border-brand/25 bg-brand-soft p-6">
+                <h2 className="text-lg font-extrabold text-foreground">
+                  Quick Google Form
+                </h2>
+                <p className="mt-1.5 text-sm text-foreground/90">
+                  Prefer submitting via Google Forms? Open our enquiry form in a
+                  new tab.
+                </p>
+                <a
+                  href={siteConfig.googleFormUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-brand mt-4 w-full sm:w-auto"
+                >
+                  Open Google Form
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
+            )}
 
             <div className="rounded-2xl border border-border bg-surface p-6">
               <h2 className="text-lg font-extrabold text-foreground">

@@ -57,7 +57,7 @@ export default function AboutPage() {
       {/* Story & mission */}
       <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 md:py-20 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-5">
             <h2 className="text-3xl font-extrabold tracking-tight text-foreground">
               {siteConfig.about.storyTitle}
             </h2>
@@ -77,13 +77,13 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-7">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-border bg-surface">
               <Image
                 src={industrialImages.structuralSteel.url}
                 alt={industrialImages.structuralSteel.alt}
                 fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                sizes="(max-width: 1024px) 100vw, 58vw"
                 className="object-cover"
               />
             </div>
@@ -128,7 +128,7 @@ export default function AboutPage() {
       <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
         <div className="grid items-center gap-10 rounded-3xl border border-border bg-surface p-8 sm:p-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <div className="mx-auto aspect-square w-full max-w-[280px] overflow-hidden rounded-2xl border border-border bg-white">
+            <div className="mx-auto aspect-square w-full max-w-[320px] overflow-hidden rounded-2xl border border-border bg-white">
               <Image
                 src="/ceo-david-smith.png"
                 alt="Portrait of David Smith, owner of Orange Industries"

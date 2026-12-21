@@ -30,12 +30,12 @@ export default function NotFound() {
         to our main page or get in touch with our team directly.
       </p>
 
-      <div className="relative mt-8 aspect-[16/9] w-full max-w-2xl overflow-hidden rounded-2xl border border-border bg-surface">
+      <div className="relative mt-8 aspect-[16/10] w-full max-w-3xl overflow-hidden rounded-2xl border border-border bg-surface">
         <Image
           src={industrialImages.grinding.url}
           alt={industrialImages.grinding.alt}
           fill
-          sizes="(max-width: 768px) 100vw, 672px"
+          sizes="(max-width: 768px) 100vw, 768px"
           className="object-cover"
         />
       </div>

@@ -20,11 +20,11 @@ interface Dims {
 const GOLDEN_ANGLE = 2.399963229728653;
 
 function getDims(viewportWidth: number): Dims {
-  if (viewportWidth < 400) return { radius: 108, cardW: 68, cardH: 85 };
-  if (viewportWidth < 520) return { radius: 126, cardW: 80, cardH: 100 };
-  if (viewportWidth < 640) return { radius: 148, cardW: 92, cardH: 115 };
-  if (viewportWidth < 768) return { radius: 180, cardW: 106, cardH: 132 };
-  return { radius: 232, cardW: 128, cardH: 160 };
+  if (viewportWidth < 400) return { radius: 108, cardW: 86, cardH: 108 };
+  if (viewportWidth < 520) return { radius: 128, cardW: 104, cardH: 130 };
+  if (viewportWidth < 640) return { radius: 152, cardW: 122, cardH: 152 };
+  if (viewportWidth < 768) return { radius: 188, cardW: 142, cardH: 178 };
+  return { radius: 248, cardW: 172, cardH: 216 };
 }
 
 /**
@@ -55,14 +55,14 @@ export function GlobeGallery({ images }: GlobeGalleryProps) {
   const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const angleRef = useRef(20);
   const dragRef = useRef({ active: false, startX: 0, startAngle: 20, moved: false });
-  const dimsRef = useRef<Dims>({ radius: 232, cardW: 128, cardH: 160 });
+  const dimsRef = useRef<Dims>({ radius: 248, cardW: 172, cardH: 216 });
   const isVisibleRef = useRef(true);
   const isTabVisibleRef = useRef(true);
   const isAutoRef = useRef(true);
 
   const [manualToggle, setManualToggle] = useState<boolean | null>(null);
   const isAuto = manualToggle !== null ? manualToggle : !prefersReducedMotion;
-  const [dims, setDims] = useState<Dims>({ radius: 232, cardW: 128, cardH: 160 });
+  const [dims, setDims] = useState<Dims>({ radius: 248, cardW: 172, cardH: 216 });
 
   const applyTransforms = useCallback(() => {
     const currentDims = dimsRef.current;
@@ -82,7 +82,7 @@ export function GlobeGallery({ images }: GlobeGalleryProps) {
 
       const x = (x0 * cosA + z0 * sinA) * currentDims.radius;
       const z = (-x0 * sinA + z0 * cosA) * currentDims.radius;
-      const y = yN * currentDims.radius * 0.72;
+      const y = yN * currentDims.radius * 0.68;
 
       const depthNorm = Math.min(
         1,
@@ -177,7 +177,7 @@ export function GlobeGallery({ images }: GlobeGalleryProps) {
 
       <div
         ref={containerRef}
-        className="relative flex h-[430px] w-full cursor-grab items-center justify-center overflow-hidden rounded-3xl border border-border bg-gradient-to-b from-background-soft via-surface to-background-soft select-none active:cursor-grabbing sm:h-[540px] lg:h-[600px]"
+        className="relative flex h-[460px] w-full cursor-grab items-center justify-center overflow-hidden rounded-3xl border border-border bg-gradient-to-b from-background-soft via-surface to-background-soft select-none active:cursor-grabbing sm:h-[600px] lg:h-[700px]"
         style={{ perspective: "1300px", touchAction: "pan-y" }}
         onPointerDown={(event) => {
           dragRef.current = {
@@ -248,7 +248,7 @@ export function GlobeGallery({ images }: GlobeGalleryProps) {
                   src={image.src}
                   alt={image.alt}
                   fill
-                  sizes="(max-width: 640px) 96px, (max-width: 768px) 110px, 136px"
+                  sizes="(max-width: 640px) 122px, (max-width: 768px) 142px, 172px"
                   draggable={false}
                   className="select-none object-cover transition-transform duration-300 group-hover:scale-105"
                 />

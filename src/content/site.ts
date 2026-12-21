@@ -64,6 +64,8 @@ export const siteConfig = {
   name: "Orange Industries",
   owner: "David Smith",
   siteUrl: getSafeSiteUrl(),
+  /** TODO: Replace with the live Google Form URL once provided. */
+  googleFormUrl: "TODO: Add Google Form URL",
   tagline:
     "Industrial equipment, precision fabrication, and dependable operational support led by David Smith.",
   shortDescription:

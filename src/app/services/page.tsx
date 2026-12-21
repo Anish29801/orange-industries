@@ -47,7 +47,7 @@ export default function ServicesPage() {
     <>
       <section className="border-b border-border bg-background-soft">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-12 lg:px-8">
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-5">
             <p className="text-xs font-bold tracking-widest text-brand-text uppercase">
               Services
             </p>
@@ -65,13 +65,13 @@ export default function ServicesPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-7">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-border bg-surface">
               <Image
                 src={industrialImages.automationRig.url}
                 alt={industrialImages.automationRig.alt}
                 fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                sizes="(max-width: 1024px) 100vw, 58vw"
                 className="object-cover"
               />
             </div>

@@ -17,8 +17,8 @@ GitHub repo (public): `https://github.com/Anish29801/orange-industries`.
 
 ## Implemented structure
 
-- `src/content/site.ts` — company copy, nav (no Home), products, services, process steps, `TODO:` markers, `isTodo()` helper.
-- `src/content/images.ts` — 16 visually verified `images.unsplash.com` photos (HTTP 200) + `globeImages` (12 distinct items).
+- `src/content/site.ts` — company copy, `googleFormUrl` (`TODO:` until provided), nav (no Home), products, services, process steps, `TODO:` markers, `isTodo()` helper.
+- `src/content/images.ts` — visually verified `images.unsplash.com` exterior building/property photos (HTTP 200) + `globeImages` (12 distinct items).
 - `src/types/` — `api.ts`, `enquiry.ts` (Zod schema + response types), `gallery.ts` (`GalleryImage` only).
 - `src/utils/` — `axiosInstance.ts`, `rateLimit.ts` (in-memory sliding window per IP).
 - `src/components/theme/ThemeToggle.tsx` — icon-only Moon/Sun button, `aria-label`, zero visible text, `orange-industries-theme` in `localStorage`.

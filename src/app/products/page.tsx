@@ -37,7 +37,7 @@ export default function ProductsPage() {
       </section>
 
       <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 md:py-20 lg:px-8">
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-8 md:grid-cols-2">
           {siteConfig.products.map((product) => {
             const img = industrialImages[product.imageKey];
             return (
@@ -46,12 +46,12 @@ export default function ProductsPage() {
                 key={product.id}
                 className="flex scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-shadow hover:shadow-lg"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-background-soft">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-background-soft">
                   <Image
                     src={img.url}
                     alt={img.alt}
                     fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover"
                   />
                 </div>

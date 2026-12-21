@@ -32,7 +32,7 @@ export default function HomePage() {
       {/* Hero section */}
       <section className="relative overflow-hidden border-b border-border bg-background-soft">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-24">
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-5">
             <p className="inline-flex items-center rounded-full border border-brand/25 bg-brand-soft px-3.5 py-1 text-xs font-bold tracking-wider text-brand-text uppercase">
               {siteConfig.home.eyebrow}
             </p>
@@ -53,9 +53,9 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-7">
             <div
-              className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-border bg-surface"
+              className="relative aspect-[16/11] w-full overflow-hidden rounded-3xl border border-border bg-surface sm:aspect-[4/3]"
               style={{ boxShadow: "var(--shadow-card)" }}
             >
               <Image
@@ -63,7 +63,7 @@ export default function HomePage() {
                 alt={industrialImages.hero.alt}
                 fill
                 priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                sizes="(max-width: 1024px) 100vw, 58vw"
                 className="object-cover"
               />
             </div>
@@ -74,18 +74,18 @@ export default function HomePage() {
       {/* Company introduction */}
       <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-6">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border bg-surface">
               <Image
                 src={industrialImages.aboutWorkshop.url}
                 alt={industrialImages.aboutWorkshop.alt}
                 fill
-                sizes="(max-width: 1024px) 100vw, 42vw"
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
             </div>
           </div>
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6">
             <p className="text-xs font-bold tracking-widest text-brand-text uppercase">
               {siteConfig.home.introEyebrow}
             </p>
