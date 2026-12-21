@@ -168,26 +168,6 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-
-      {/* Bottom CTA band */}
-      <section className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6 md:pb-24 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-border bg-background-soft p-8 sm:p-12 md:flex-row md:items-center">
-          <div className="max-w-xl">
-            <h2 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
-              {siteConfig.home.ctaTitle}
-            </h2>
-            <p className="mt-2.5 text-base text-muted">
-              {siteConfig.home.ctaBody}
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <EnquireButton>Enquire now</EnquireButton>
-            <Link href="/contact" className="btn-secondary">
-              Contact page
-            </Link>
-          </div>
-        </div>
-      </section>
     </>
   );
 }
