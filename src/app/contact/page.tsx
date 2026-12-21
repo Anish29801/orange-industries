@@ -140,31 +140,39 @@ export default function ContactPage() {
                 </p>
               )}
             </div>
-
-            {/* Map area — shows neutral placeholder until address is confirmed. */}
-            <div className="overflow-hidden rounded-2xl border border-border bg-background-soft">
-              {!isTodo(mapEmbedUrl) ? (
-                <iframe
-                  title="Orange Industries location map"
-                  src={mapEmbedUrl}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="h-60 w-full border-0"
-                />
-              ) : (
-                <div className="flex h-48 flex-col items-center justify-center p-6 text-center">
-                  <MapPin className="h-7 w-7 text-brand-text" aria-hidden="true" />
-                  <p className="mt-2 text-sm font-bold text-foreground">
-                    Location map pending
-                  </p>
-                  <p className="mt-1 max-w-xs text-xs text-muted">
-                    TODO: An interactive map will appear here once the confirmed
-                    street address is added in site configuration.
-                  </p>
-                </div>
-              )}
-            </div>
           </div>
+        </div>
+
+        {/* Full-width interactive Google Map */}
+        <div className="mt-12 overflow-hidden rounded-3xl border border-border bg-surface">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-6 py-4">
+            <div className="flex items-center gap-2.5">
+              <MapPin className="h-5 w-5 text-brand-text" aria-hidden="true" />
+              <h2 className="text-lg font-extrabold text-foreground">
+                Location Map
+              </h2>
+            </div>
+            {!isTodo(address) ? (
+              <p className="text-sm text-muted">{address}</p>
+            ) : (
+              <p className="text-xs font-medium text-muted">
+                TODO: Pin exact street address via{" "}
+                <code className="font-mono text-foreground">contact.mapEmbedUrl</code>
+              </p>
+            )}
+          </div>
+          <iframe
+            title="Orange Industries Google Map"
+            src={
+              !isTodo(mapEmbedUrl)
+                ? mapEmbedUrl
+                : "https://maps.google.com/maps?ll=20,0&z=2&output=embed"
+            }
+            loading="lazy"
+            allowFullScreen
+            referrerPolicy="no-referrer-when-downgrade"
+            className="h-[380px] w-full border-0 sm:h-[420px]"
+          />
         </div>
       </section>
     </>
