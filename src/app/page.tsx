@@ -48,8 +48,8 @@ export default function HomePage() {
                 Enquire now
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </EnquireButton>
-              <Link href="/Projects" className="btn-secondary">
-                Explore Projects
+              <Link href="/projects" className="btn-secondary">
+                Explore projects
               </Link>
             </div>
           </div>

@@ -58,7 +58,7 @@ to `main` or branch first). Commit after every completed task.
 
 ### Task 2: Content & verified Unsplash media `[parallelizable with Task 3]`
 - Source and HTTP-200-verify real industrial photos on `images.unsplash.com` (hero,
-  about, products, services, contact, 404, plus 12 distinct globe cards — reuse only
+  about, Projects, services, contact, 404, plus 12 distinct globe cards — reuse only
   where tasteful, document every source page).
 - Create `src/content/images.ts` with typed entries (`url`, `alt`, `sourcePage`,
   `width`/`height` or aspect ratio notes).
@@ -111,7 +111,7 @@ to `main` or branch first). Commit after every completed task.
 - Create `src/components/enquiry/EnquiryProvider.tsx` (context allowing Navbar, CTA,
   Product cards, and Footer to open the popup and pre-select `Interested in`).
 - Rebuild `src/components/layout/Navbar.tsx`: sticky, logo → `/`, active-page links
-  (**About, Products, Services, Contact** — NO "Home"), **Enquire** button, icon-only
+  (**About, Projects, Services, Contact** — NO "Home"), **Enquire** button, icon-only
   `ThemeToggle` visible on desktop and mobile outside drawer, accessible mobile drawer.
 - Rebuild `src/components/layout/Footer.tsx`: 8 sections (CTA strip, logo on white
   panel + description, quick links, product categories, services, contact hiding `TODO:`
@@ -127,7 +127,7 @@ to `main` or branch first). Commit after every completed task.
 - Adapt strictly per `CLIENT.md` §7:
   - Copy only `GalleryImage` type (`src/types/gallery.ts`) and `GlobeGallery.tsx`.
   - Brand orange & light/dark theme styling; remove demo captions.
-  - Card click navigates to `/products` (no lightbox).
+  - Card click navigates to `/Projects` (no lightbox).
   - Imperative ref transform updates (no React re-render per frame).
   - `IntersectionObserver` + `visibilitychange` pause + `prefers-reduced-motion`.
   - `touch-action: pan-y` for mobile scrolling.
@@ -136,11 +136,11 @@ to `main` or branch first). Commit after every completed task.
   mobile viewport (360px).
 - **Commit:** `feat(globe): adapt CSS 3D product globe for Orange Industries`
 
-### Task 7: Pages & SEO routes `[parallelizable: /about, /products, /services, /contact, not-found]`
+### Task 7: Pages & SEO routes `[parallelizable: /about, /Projects, /services, /contact, not-found]`
 - `src/app/page.tsx` (`/`): hero (priority/preloaded image + "Enquire now"), company
   intro, 3D Globe showcase, service highlights, CTA.
 - `src/app/about/page.tsx`: story, mission, values, message from David Smith.
-- `src/app/products/page.tsx`: product category cards with image, description, "Enquire"
+- `src/app/Projects/page.tsx`: product category cards with image, description, "Enquire"
   button (opens popup pre-selected to category).
 - `src/app/services/page.tsx`: service cards + clean process timeline.
 - `src/app/contact/page.tsx`: shared `EnquiryForm`, contact details (hiding `TODO:`

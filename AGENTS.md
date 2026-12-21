@@ -6,7 +6,8 @@ This repository is the **Orange Industries** corporate website built with Next.j
 
 ## Code ownership
 
-- `src/app/` owns routes (`/`, `/about`, `/products`, `/services`, `/contact`),
+- `src/app/` owns routes (`/`, `/about`, `/projects`, `/services`, `/contact`, plus
+  `/products` permanent redirect to `/projects`),
   `not-found.tsx`, `sitemap.ts`, `robots.ts`, metadata, global CSS, favicon, and API
   route handlers (`/api/health`, `/api/enquiry`).
 - `src/components/` owns reusable interface components (layout, theme, enquiry form &

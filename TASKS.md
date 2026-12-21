@@ -14,8 +14,8 @@ Aligned with [`CLIENT.md`](./CLIENT.md) and [`PLAN.md`](./PLAN.md).
 - [x] Implement Orange Industries light/dark tokens, `Manrope` via `next/font/google`, inline pre-paint anti-FOUC script, and icon-only `ThemeToggle`.
 - [x] Build `POST /api/enquiry` (Zod validation, honeypot, rate limiting, Resend delivery, explicit `503` when env vars missing).
 - [x] Build shared `EnquiryForm`, `EnquiryPopup`, `EnquiryProvider`, sticky `Navbar` (no "Home" link, accessible mobile drawer), and 8-part `Footer` (white panel logo, back-to-top).
-- [x] Adapt CSS-3D `GlobeGallery.tsx` from `Anish29801/3d_animations` @ `0800dc0` (ref transforms, off-screen/hidden pause, reduced motion, `touch-action: pan-y`, 12 industrial images, click → `/products`).
-- [x] Build `/`, `/about`, `/products`, `/services`, `/contact`, `not-found.tsx`, `sitemap.ts`, and `robots.ts` with unique metadata & Open Graph tags.
+- [x] Adapt CSS-3D `GlobeGallery.tsx` from `Anish29801/3d_animations` @ `0800dc0` (ref transforms, off-screen/hidden pause, reduced motion, `touch-action: pan-y`, 12 industrial images, click → `/Projects`).
+- [x] Build `/`, `/about`, `/Projects`, `/services`, `/contact`, `not-found.tsx`, `sitemap.ts`, and `robots.ts` with unique metadata & Open Graph tags.
 - [x] Add minimal `netlify.toml` for Netlify CLI deployment.
 - [x] Pass `npm run lint`, `npx tsc --noEmit`, and `npm run build`.
 - [x] Verify all routes, icons, API error/rate-limit codes, popup behavior, theme persistence, overflow across 360 / 768 / 1024 / 1440 px, and zero broken images in Playwright.

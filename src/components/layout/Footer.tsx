@@ -136,19 +136,19 @@ export function Footer() {
           </ul>
         </div>
 
-        {/* 4. Product categories */}
+        {/* 4. Project categories */}
         <div className="lg:col-span-2">
           <h3 className="text-sm font-bold tracking-wide text-white uppercase">
-            Products
+            Projects
           </h3>
           <ul className="mt-4 space-y-2.5 text-sm text-[var(--footer-muted)]">
-            {siteConfig.products.map((product) => (
-              <li key={product.id}>
+            {siteConfig.projects.map((project) => (
+              <li key={project.id}>
                 <Link
-                  href={`/products#${product.id}`}
+                  href={`/projects#${project.id}`}
                   className="transition-colors hover:text-white"
                 >
-                  {product.name}
+                  {project.name}
                 </Link>
               </li>
             ))}

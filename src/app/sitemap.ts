@@ -3,7 +3,7 @@ import { siteConfig } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const routes = ["/", "/about", "/products", "/services", "/contact"];
+  const routes = ["/", "/about", "/projects", "/services", "/contact"];
 
   return routes.map((route) => ({
     url: `${siteConfig.siteUrl}${route}`,

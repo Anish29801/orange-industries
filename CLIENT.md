@@ -33,13 +33,13 @@ Build the complete website described here. Where something is not specified, cho
 |---|---|---|
 | 1 | `/` | Hero with image and "Enquire now", company intro, 3D globe showcase, service highlights, call to action |
 | 2 | `/about` | Story, mission, values, message from David Smith |
-| 3 | `/products` | Product category cards, each with image, description and "Enquire" |
+| 3 | `/Projects` | Product category cards, each with image, description and "Enquire" |
 | 4 | `/services` | Service cards and a simple process timeline |
 | 5 | `/contact` | Enquiry form, contact details, map area (`TODO:` until the address is known) |
 | 6 | `not-found.tsx` | Custom 404: logo, image, short message, buttons to `/` and `/contact` |
 
 ## 5. Navbar
-- Links: **About, Products, Services, Contact**, plus an **Enquire** button that opens the popup.
+- Links: **About, Projects, Services, Contact**, plus an **Enquire** button that opens the popup.
 - **No "Home" link**, on desktop or mobile. The logo links to `/`.
 - Sticky, with an active-page state and an accessible mobile drawer.
 
@@ -60,7 +60,7 @@ Build the complete website described here. Where something is not specified, cho
 - Place it on `/`, filled with 12 industrial images.
 - Adapt it:
   - Restyle to the brand colours; support both themes and remove the demo caption.
-  - Clicking a card goes to `/products` (no lightbox).
+  - Clicking a card goes to `/Projects` (no lightbox).
   - Update transforms through refs rather than re-rendering React on every frame.
   - Pause when off screen or the tab is hidden; keep the reduced-motion check.
   - Add `touch-action: pan-y` so phones can still scroll the page.

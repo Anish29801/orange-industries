@@ -17,15 +17,15 @@ GitHub repo (public): `https://github.com/Anish29801/orange-industries`.
 
 ## Implemented structure
 
-- `src/content/site.ts` — company copy, `googleFormUrl` (`TODO:` until provided), nav (no Home), products, services, process steps, `TODO:` markers, `isTodo()` helper.
+- `src/content/site.ts` — company copy, `googleFormUrl` (`TODO:` until provided), nav (no Home), `projects`, services, process steps, `TODO:` markers, `isTodo()` helper.
 - `src/content/images.ts` — visually verified `images.unsplash.com` exterior building/property photos (HTTP 200) + `globeImages` (12 distinct items).
 - `src/types/` — `api.ts`, `enquiry.ts` (Zod schema + response types), `gallery.ts` (`GalleryImage` only).
 - `src/utils/` — `axiosInstance.ts`, `rateLimit.ts` (in-memory sliding window per IP).
 - `src/components/theme/ThemeToggle.tsx` — icon-only Moon/Sun button, `aria-label`, zero visible text, `orange-industries-theme` in `localStorage`.
 - `src/components/enquiry/` — `EnquiryForm`, `EnquiryPopup`, `EnquiryProvider` (`SuppressAutoEnquiryPopup`), `EnquireButton`.
 - `src/components/layout/` — sticky `Navbar` (no Home, mobile drawer, icon-only toggle visible outside drawer) and 8-part `Footer` (transparent orange logo on dark surface per user feedback, hides `TODO:` links, back-to-top).
-- `src/components/gallery/3d/GlobeGallery.tsx` — sole 3D animation, adapted from `Anish29801/3d_animations` @ `0800dc0` with ref transforms, `IntersectionObserver` + `visibilitychange` pause, reduced motion, `touch-action: pan-y`, click → `/products`.
-- `src/app/` — `/`, `/about`, `/products`, `/services`, `/contact`, `not-found.tsx`, `sitemap.ts`, `robots.ts`, `api/health/route.ts`, `api/enquiry/route.ts`, `favicon.ico` (multi-size `.ico`), `icon.png`, `apple-icon.png`.
+- `src/components/gallery/3d/` — `GlobeGallery.tsx` on `/` and pure CSS-3D `FlipbookGallery.tsx` on `/projects` (both adapted from `Anish29801/3d_animations` @ `0800dc0`, no `three`/`framer-motion`).
+- `src/app/` — `/`, `/about`, `/projects` (`/products` permanent redirect), `/services`, `/contact`, `not-found.tsx`, `sitemap.ts`, `robots.ts`, `api/health/route.ts`, `api/enquiry/route.ts`, `favicon.ico` (multi-size `.ico`), `icon.png`, `apple-icon.png`.
 - `public/` — `logo.png` (trimmed `logo_big.png`) and `ceo-david-smith.png` (approved exception for `/about`).
 
 ## Guardrails

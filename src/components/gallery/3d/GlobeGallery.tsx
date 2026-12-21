@@ -163,7 +163,7 @@ export function GlobeGallery({ images }: GlobeGalleryProps) {
     <div className="w-full">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs font-semibold tracking-wide text-muted uppercase">
-          Drag horizontally to spin · Click any image to view products
+          Drag horizontally to spin · Click any image to view projects
         </p>
         <button
           type="button"
@@ -231,7 +231,7 @@ export function GlobeGallery({ images }: GlobeGalleryProps) {
               onClick={(event) => {
                 event.stopPropagation();
                 if (dragRef.current.moved) return;
-                router.push("/products");
+                router.push("/projects");
               }}
               style={{
                 width: dims.cardW,
@@ -240,7 +240,7 @@ export function GlobeGallery({ images }: GlobeGalleryProps) {
                 marginTop: -dims.cardH / 2,
                 boxShadow: "var(--shadow-globe)",
               }}
-              aria-label={`View products — ${image.title}`}
+              aria-label={`View projects — ${image.title}`}
               className="group absolute overflow-hidden rounded-2xl border border-border bg-surface p-1.5 will-change-transform transition-[border-color] hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               <div className="relative h-full w-full overflow-hidden rounded-xl bg-background-soft">

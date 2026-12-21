@@ -229,7 +229,7 @@ export function Testimonials() {
             : items.map((entry) => (
                 <article
                   key={entry.id}
-                  className="flex flex-col rounded-2xl border border-border bg-surface p-7 transition-shadow hover:shadow-lg"
+                  className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface p-5 transition-shadow hover:shadow-lg sm:p-7"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div

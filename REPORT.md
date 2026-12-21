@@ -10,12 +10,12 @@
   - `public/ceo-david-smith.png` (`800×800`) — approved local portrait exception for `/about`.
 - **Application implemented:**
   - Next.js 16.2.12 (App Router), React 19, TypeScript (`strict`), Tailwind CSS v4, `Manrope`, `lucide-react`, `resend`, `zod`, `axios`. Removed unused `three`.
-  - Routes: `/`, `/about`, `/products`, `/services`, `/contact`, `not-found.tsx`, `sitemap.ts`, `robots.ts`, `GET /api/health`, `POST /api/enquiry`.
+  - Routes: `/`, `/about`, `/Projects`, `/services`, `/contact`, `not-found.tsx`, `sitemap.ts`, `robots.ts`, `GET /api/health`, `POST /api/enquiry`.
   - 16 HTTP-200 and visually verified `images.unsplash.com` industrial photos in `src/content/images.ts`.
   - Light/dark theme tokens, inline pre-paint anti-FOUC script, icon-only Sun/Moon toggle (`aria-label`, zero visible text).
-  - Sticky `Navbar` (About, Products, Services, Contact — no "Home" link, accessible mobile drawer) and 8-part `Footer` (hides `TODO:` links/socials, back-to-top).
+  - Sticky `Navbar` (About, Projects, Services, Contact — no "Home" link, accessible mobile drawer) and 8-part `Footer` (hides `TODO:` links/socials, back-to-top).
   - Shared `EnquiryForm` + `EnquiryPopup` (1.5 s delay, once/session, skipped on `/contact` & 404, focus trap, scroll lock, Esc/backdrop close, focus restore).
-  - Single CSS-3D `GlobeGallery` adapted from `Anish29801/3d_animations` @ `0800dc0` (ref transforms, `IntersectionObserver` + `visibilitychange` pause, reduced motion respected without disabling manual spin toggle, `touch-action: pan-y`, 12 industrial images, click → `/products`).
+  - Single CSS-3D `GlobeGallery` adapted from `Anish29801/3d_animations` @ `0800dc0` (ref transforms, `IntersectionObserver` + `visibilitychange` pause, reduced motion respected without disabling manual spin toggle, `touch-action: pan-y`, 12 industrial images, click → `/Projects`).
 
 ## Issues caught and resolved during QA & deploy
 

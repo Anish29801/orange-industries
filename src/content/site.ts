@@ -75,7 +75,7 @@ export const siteConfig = {
   /** Navbar links — intentionally NO "Home" link (the logo links to /). */
   navLinks: [
     { label: "About", href: "/about" },
-    { label: "Products", href: "/products" },
+    { label: "Projects", href: "/projects" },
     { label: "Services", href: "/services" },
     { label: "Contact", href: "/contact" },
   ] satisfies NavItem[],
@@ -126,11 +126,11 @@ export const siteConfig = {
     introEyebrow: "About Orange Industries",
     introTitle: "Focused on quality, safety, and straightforward execution.",
     introBody:
-      "Led by David Smith, Orange Industries supports industrial operations with durable products and responsive service. Every enquiry goes straight to our team so you get clear answers without unnecessary layers.",
-    globeEyebrow: "Industrial Showcase",
-    globeTitle: "Explore our industrial focus areas.",
+      "Led by David Smith, Orange Industries supports commercial and industrial operations with dependable projects and responsive service. Every enquiry goes straight to our team so you get clear answers without unnecessary layers.",
+    globeEyebrow: "Project Showcase",
+    globeTitle: "Explore our featured properties and focus areas.",
     globeSubtitle:
-      "Drag horizontally to spin the globe or click any image to browse product categories.",
+      "Drag horizontally to spin the globe or click any image to browse our 3D project flipbook.",
     servicesEyebrow: "Core Services",
     servicesTitle: "Practical support from specification to delivery.",
     ctaTitle: "Have a project or requirement in mind?",
@@ -149,7 +149,7 @@ export const siteConfig = {
     ],
     missionTitle: "Our mission",
     missionBody:
-      "To supply dependable industrial products and responsive technical support that help teams work safely, reduce downtime, and deliver consistent results.",
+      "To deliver dependable projects and responsive technical support that help teams work safely, reduce downtime, and achieve consistent results.",
     values: [
       {
         title: "Safety first",
@@ -166,7 +166,7 @@ export const siteConfig = {
       {
         title: "Long-term accountability",
         description:
-          "We stand behind the products and services we coordinate and stay available after delivery.",
+          "We stand behind the projects and services we coordinate and stay available after delivery.",
         icon: "handshake",
       },
       {
@@ -187,8 +187,8 @@ export const siteConfig = {
     },
   },
 
-  /** TODO: Confirm final product categories and SKUs with David Smith. */
-  products: [
+  /** TODO: Confirm final project categories and details with David Smith. */
+  projects: [
     {
       id: "industrial-machinery",
       name: "Industrial Machinery",

@@ -160,8 +160,8 @@ export default function AboutPage() {
 
             <div className="mt-7 flex flex-wrap gap-3">
               <EnquireButton>Start an enquiry</EnquireButton>
-              <Link href="/products" className="btn-secondary">
-                Browse products
+              <Link href="/projects" className="btn-secondary">
+                Browse projects
               </Link>
             </div>
           </div>

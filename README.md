@@ -13,7 +13,7 @@ and Tailwind CSS v4.
 |---|---|
 | `/` | Hero with property towers image & "Enquire now", company intro, CSS-3D Product Globe (12 building/property images), service highlights, live `Testimonials` section (`randomuser.me` gender-matched sample profiles) |
 | `/about` | Story, mission, values, and message from David Smith (using approved local portrait `public/ceo-david-smith.png`) |
-| `/Projects` | Six industrial product category cards with verified imagery, details, and "Enquire" buttons that pre-select the category |
+| `/projects` | Interactive pure CSS-3D `FlipbookGallery` (adapted from `Anish29801/3d_animations` @ `0800dc0`, no `framer-motion`) plus spacious 2-column project cards with building/property imagery and "Enquire" buttons (`/products` redirects permanently to `/projects`) |
 | `/services` | Six service cards and a four-step process timeline |
 | `/contact` | Shared `EnquiryForm`, contact details (hiding any `TODO:` value), and map area (`TODO:` until street address is confirmed) |
 | `not-found.tsx` | Custom 404 with logo, industrial image, message, and links to `/` and `/contact` (skips auto-popup) |
@@ -30,7 +30,7 @@ and Tailwind CSS v4.
 - **Theme system:** Light (`#FFFFFF`, soft `#FFF6F0`, ink `#17171A`) and dark (`#0F0F12`, card `#1A1A1F`, text `#F4F4F5`) with brand orange `#FD5200` / `#FD6101`. Defaults to `prefers-color-scheme`, persists in `localStorage` (`orange-industries-theme`), and applies via an inline pre-paint script in `src/app/layout.tsx` to prevent theme flash. Icon-only Sun/Moon toggle (`aria-label`, zero visible text) stays visible on desktop and mobile outside the drawer.
 - **Navbar:** Sticky, logo links to `/`, **About, Projects, Services, Contact**, theme toggle, **Enquire** button, and accessible mobile drawer. **No "Home" link** on desktop or mobile.
 - **Enquiry popup:** Auto-opens ~1.5 s after first landing, once per `sessionStorage` session, never on `/contact` or 404. Focus trap, body scroll lock, Esc/backdrop/close button dismissal, and focus restoration. Leads directly to the Google Form configured in `siteConfig.googleFormUrl` (`TODO:` placeholder until provided; falls back cleanly to `/contact` until set). `/contact` keeps the inline `EnquiryForm` (`POST /api/enquiry` with Zod validation, honeypot, rate limiting, and Resend delivery).
-- **3D Product Globe:** Single 3D animation on `/`, adapted from [`Anish29801/3d_animations`](https://github.com/Anish29801/3d_animations) at commit `0800dc0` (`GlobeGallery.tsx` + `GalleryImage`). Uses CSS 3D transforms updated via refs (no React re-render per frame), `IntersectionObserver` + `visibilitychange` pause, `prefers-reduced-motion` support, `touch-action: pan-y`, brand colors, both themes, and click-to-navigate to `/Projects`. `three` was removed from `package.json`.
+- **3D Globe & Flipbook:** `GlobeGallery.tsx` on `/` and pure CSS-3D `FlipbookGallery.tsx` on `/projects`, both adapted from [`Anish29801/3d_animations`](https://github.com/Anish29801/3d_animations) at commit `0800dc0` (no `three` or `framer-motion`). Globe clicks navigate to `/projects`.
 - **Images:** All content photos in `src/content/images.ts` load from `images.unsplash.com`, returned HTTP 200 (`image/jpeg`), and were visually verified on a contact sheet as exterior building/property photographs (keeping `public/logo.png`, favicon/icons, and `public/ceo-david-smith.png` unchanged).
 
 ## Run locally

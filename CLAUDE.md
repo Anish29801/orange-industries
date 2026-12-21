@@ -25,7 +25,7 @@ transitioned to the full Orange Industries website described in `CLIENT.md`.
 
 - `src/content/site.ts` — all company copy and data (`TODO:` for unknown values).
 - `src/content/images.ts` — verified `images.unsplash.com` URLs, alt text, source pages.
-- `src/app/` — `/`, `/about`, `/products`, `/services`, `/contact`, `not-found.tsx`,
+- `src/app/` — `/`, `/about`, `/Projects`, `/services`, `/contact`, `not-found.tsx`,
   `sitemap.ts`, `robots.ts`, `globals.css`, `layout.tsx`, `api/health/route.ts`,
   `api/enquiry/route.ts`.
 - `src/components/` — `layout/` (Navbar, Footer), `theme/` (ThemeToggle), `enquiry/`
@@ -45,7 +45,7 @@ transitioned to the full Orange Industries website described in `CLIENT.md`.
 - **Theme toggle:** icon-only Sun/Moon button in navbar (no visible text, descriptive
   `aria-label`), visible on desktop and mobile outside the drawer. Default to
   `prefers-color-scheme`, persist in `localStorage`, apply before first paint (no FOUC).
-- **Navbar:** About, Products, Services, Contact + Enquire button + theme toggle. No
+- **Navbar:** About, Projects, Services, Contact + Enquire button + theme toggle. No
   "Home" link on desktop or mobile. Sticky, active-page state, accessible mobile drawer.
 - **Enquiry popup:** ~1.5 s delay on first landing, once per `sessionStorage`, never
   auto-opens on `/contact` or 404. Focus trap, scroll lock, Esc/backdrop close, focus
@@ -54,7 +54,7 @@ transitioned to the full Orange Industries website described in `CLIENT.md`.
   `ENQUIRY_FROM_EMAIL`). Never fake success.
 - **3D Globe:** Adapt only `GlobeGallery.tsx` + `GalleryImage` from
   `https://github.com/Anish29801/3d_animations` at commit `0800dc0`. 12 industrial
-  Unsplash images, click navigates to `/products` (no lightbox), ref-based transforms,
+  Unsplash images, click navigates to `/Projects` (no lightbox), ref-based transforms,
   pause off-screen / hidden tab, reduced motion, `touch-action: pan-y`, brand colors,
   both themes, no demo caption.
 - **Images:** `images.unsplash.com` only for content images (verify HTTP 200 and
