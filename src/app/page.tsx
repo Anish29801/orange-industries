@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ClipboardCheck, Cog, Layers, ShieldCheck, Truck, Wrench } from "lucide-react";
 import { EnquireButton } from "@/components/enquiry/EnquireButton";
 import { GlobeGallery } from "@/components/gallery/3d/GlobeGallery";
+import { Testimonials } from "@/components/ui/Testimonials";
 import { globeImages, industrialImages } from "@/content/images";
 import { siteConfig, type ServiceItem } from "@/content/site";
 
@@ -47,8 +48,8 @@ export default function HomePage() {
                 Enquire now
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </EnquireButton>
-              <Link href="/products" className="btn-secondary">
-                Explore products
+              <Link href="/Projects" className="btn-secondary">
+                Explore Projects
               </Link>
             </div>
           </div>
@@ -168,6 +169,9 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* Client perspectives (live randomuser.me gender-matched profiles) */}
+      <Testimonials />
     </>
   );
 }
