@@ -4,80 +4,38 @@ Corporate website for **Orange Industries** (Owner: **David Smith**), built from
 [`CLIENT.md`](./CLIENT.md) with Next.js 16 (App Router), React 19, TypeScript (strict),
 and Tailwind CSS v4.
 
-> **Current status:** Repository initialized and linked to
-> [`Anish29801/orange-industries`](https://github.com/Anish29801/orange-industries).
-> Documentation has been updated to match [`CLIENT.md`](./CLIENT.md). The `src/` tree
-> still holds the starter template (`luma-fresh-nextjs-template`) pending plan approval
-> and phased implementation. See [`PLAN.md`](./PLAN.md) and [`TASKS.md`](./TASKS.md).
+- **GitHub repository:** [`Anish29801/orange-industries`](https://github.com/Anish29801/orange-industries) (public)
+- **Active feature branch:** `feature/orange-industries-site`
 
-## Client & factual policy
-
-- **Company:** Orange Industries
-- **Owner:** David Smith
-- **Goal:** Present the company and collect customer enquiries
-- **Source assets:** `assets/logo_big.png` (1536×1024 RGBA), `assets/logo_small_for_animation.png` (1254×1254 RGBA), and `assets/ceo_david_smith.png` (1254×1254 RGB)
-- **Strict truthfulness:** No invented address, phone, email, founding year, statistics,
-  certifications, clients, or testimonials. Once implemented, all company data and copy
-  will live in `src/content/site.ts`, with unknown values marked `TODO:`. Contact links
-  and social icons whose values remain `TODO:` will be hidden in the UI.
-
-## Planned pages & features
+## Features & routes
 
 | Route | Purpose |
 |---|---|
-| `/` | Hero with image and "Enquire now", company intro, 3D globe showcase (12 industrial Unsplash images), service highlights, CTA |
-| `/about` | Story, mission, values, message from David Smith |
-| `/products` | Product category cards with image, description, and "Enquire" button |
-| `/services` | Service cards and simple process timeline |
-| `/contact` | Enquiry form, contact details, map area (`TODO:` until address is known) |
-| `not-found.tsx` | Custom 404 with logo, image, short message, and links to `/` and `/contact` |
-| `POST /api/enquiry` | Server-validated enquiry handler using Resend (honeypot + basic rate limit) |
-| `GET /api/health` | Typed liveness endpoint (already present in starter) |
+| `/` | Hero with plasma-cutting image & "Enquire now", company intro, CSS-3D Product Globe (12 industrial images), service highlights, bottom CTA |
+| `/about` | Story, mission, values, and message from David Smith (using approved local portrait `public/ceo-david-smith.png`) |
+| `/products` | Six industrial product category cards with verified imagery, details, and "Enquire" buttons that pre-select the category |
+| `/services` | Six service cards and a four-step process timeline |
+| `/contact` | Shared `EnquiryForm`, contact details (hiding any `TODO:` value), and map area (`TODO:` until street address is confirmed) |
+| `not-found.tsx` | Custom 404 with logo, industrial image, message, and links to `/` and `/contact` (skips auto-popup) |
+| `POST /api/enquiry` | Zod-validated Resend enquiry endpoint with honeypot and IP rate limiting (returns explicit error if env vars are missing) |
+| `GET /api/health` | Typed liveness endpoint returning `{"data":{"status":"ok"}}` |
+| `/sitemap.xml`, `/robots.ts` | SEO sitemap and robots directives |
 
-Key requirements from [`CLIENT.md`](./CLIENT.md):
+## Key implementation notes
 
-- **Navbar:** Sticky with **About, Products, Services, Contact**, an **Enquire** popup
-  trigger, and an icon-only Sun/Moon theme toggle (`aria-label`, no visible text,
-  visible on desktop and mobile without opening the drawer). **No "Home" link** — the
-  logo links to `/`.
-- **Enquiry popup:** Shared `EnquiryForm` component, auto-opens ~1.5 s after first visit
-  once per `sessionStorage` session (never on `/contact` or 404), focus trap, scroll
-  lock, Esc/backdrop close, focus restore. Never reports success unless Resend confirms
-  delivery.
-- **3D Globe:** Exactly one 3D animation adapted from
-  [`Anish29801/3d_animations`](https://github.com/Anish29801/3d_animations) at commit
-  `0800dc0` (`GlobeGallery.tsx` + `GalleryImage` type), using CSS 3D transforms (no
-  `three` or `framer-motion` needed), ref-based transforms, off-screen/hidden-tab pause,
-  reduced-motion support, and `touch-action: pan-y`.
-- **Images:** Content photos from `images.unsplash.com` (verified HTTP 200 and
-  documented in `src/content/images.ts`). Only logo and favicon are local per
-  `CLIENT.md` §8 (local `assets/ceo_david_smith.png` use pending confirmation).
-- **Footer:** 8-part detailed footer on every page (CTA strip, logo on white panel in
-  dark mode + description, quick links, product categories, services, contact, social
-  links, bottom bar with © year, owner David Smith, back-to-top button).
-- **SEO & quality:** Per-page metadata & Open Graph, `sitemap.ts`, `robots.ts`, gear
-  mark favicon, WCAG AA contrast, mobile-first checks at 360 / 768 / 1024 / 1440 px,
-  Lighthouse 90+ target.
-
-## Design tokens (target)
-
-| Token | Light | Dark |
-|---|---|---|
-| Primary orange | `#FD5200` | `#FD5200` |
-| Secondary orange | `#FD6101` | `#FD6101` |
-| Background | `#FFFFFF` (soft `#FFF6F0`) | `#0F0F12` |
-| Card surface | `#FFFFFF` | `#1A1A1F` |
-| Body text / ink | `#17171A` | `#F4F4F5` |
-
-- **Font:** `Manrope` via `next/font/google`
-- **Icons:** `lucide-react` (inline SVG for social brand icons)
-- **Theme persistence:** Follows `prefers-color-scheme` by default, persists explicit
-  choice in `localStorage`, and applies before first paint via an inline script to
-  prevent theme flash.
+- **Brand assets & icons:**
+  - `public/logo.png` — trimmed from `assets/logo_big.png` (`1495×547` RGBA). Rendered on a crisp white panel in dark mode and in the dark footer.
+  - `src/app/favicon.ico` — multi-size `.ico` (`16, 24, 32, 48, 64, 128, 256 px`), `src/app/icon.png` (`512×512`), and `src/app/apple-icon.png` (`180×180`, white background), all generated from `assets/logo_small_for_animation.png`.
+  - `public/ceo-david-smith.png` — resized (`800×800`) from `assets/ceo_david_smith.png` as an approved exception to `CLIENT.md` §8 for the `/about` message from David Smith.
+- **Theme system:** Light (`#FFFFFF`, soft `#FFF6F0`, ink `#17171A`) and dark (`#0F0F12`, card `#1A1A1F`, text `#F4F4F5`) with brand orange `#FD5200` / `#FD6101`. Defaults to `prefers-color-scheme`, persists in `localStorage` (`orange-industries-theme`), and applies via an inline pre-paint script in `src/app/layout.tsx` to prevent theme flash. Icon-only Sun/Moon toggle (`aria-label`, zero visible text) stays visible on desktop and mobile outside the drawer.
+- **Navbar:** Sticky, logo links to `/`, **About, Products, Services, Contact**, theme toggle, **Enquire** button, and accessible mobile drawer. **No "Home" link** on desktop or mobile.
+- **Enquiry popup & form:** Shared `EnquiryForm` component for both the popup and `/contact`. Auto-opens ~1.5 s after first landing, once per `sessionStorage` session, never on `/contact` or 404. Focus trap, body scroll lock, Esc/backdrop/close button dismissal, and focus restoration. Client + server Zod validation, honeypot rejection (`400`), in-memory rate limit (`5` requests / `15 min` per IP → `429`), and Resend delivery. Never reports success unless Resend confirms delivery with a message ID.
+- **3D Product Globe:** Single 3D animation on `/`, adapted from [`Anish29801/3d_animations`](https://github.com/Anish29801/3d_animations) at commit `0800dc0` (`GlobeGallery.tsx` + `GalleryImage`). Uses CSS 3D transforms updated via refs (no React re-render per frame), `IntersectionObserver` + `visibilitychange` pause, `prefers-reduced-motion` support, `touch-action: pan-y`, brand colors, both themes, and click-to-navigate to `/products`. `three` was removed from `package.json`.
+- **Images:** All 16 content photos in `src/content/images.ts` load from `images.unsplash.com`, returned HTTP 200 (`image/jpeg`), and were visually verified on a contact sheet against their industrial subjects.
 
 ## Run locally
 
-Requirements: Node.js 20 or newer and npm.
+Requirements: Node.js 20+ and npm.
 
 ```powershell
 npm install
@@ -85,8 +43,22 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000). Health check:
-[http://localhost:3000/api/health](http://localhost:3000/api/health) returns
-`{"data":{"status":"ok"}}`.
+[http://localhost:3000/api/health](http://localhost:3000/api/health).
+
+## Environment variables
+
+Copy `.env.example` to `.env.local` and set:
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `RESEND_API_KEY` | Yes (for email) | Resend API key |
+| `ENQUIRY_TO_EMAIL` | Yes (for email) | Destination inbox for website enquiries |
+| `ENQUIRY_FROM_EMAIL` | Yes (for email) | Verified sender address in Resend |
+| `NEXT_PUBLIC_SITE_URL` | Optional | Canonical URL for Open Graph, `sitemap.xml`, `robots.txt` |
+| `NEXT_PUBLIC_API_BASE_URL` | Optional | Base URL for `src/utils/axiosInstance.ts` (defaults to same-origin) |
+
+Without the three Resend variables configured, `POST /api/enquiry` returns HTTP `503`
+and shows an explicit error message — it never fakes success.
 
 ## Verify changes
 
@@ -96,65 +68,33 @@ npx tsc --noEmit
 npm run build
 ```
 
-Current scripts in `package.json`: `dev`, `build`, `start`, `lint`.
+## Deploy with Netlify CLI
 
-## Environment variables (planned for enquiry API)
-
-Once `POST /api/enquiry` is implemented, copy `.env.example` to `.env.local` and set:
-
-| Variable | Required | Purpose |
-|---|---|---|
-| `RESEND_API_KEY` | Yes (for email) | Resend API key |
-| `ENQUIRY_TO_EMAIL` | Yes (for email) | Destination email for enquiries |
-| `ENQUIRY_FROM_EMAIL` | Yes (for email) | Verified sender address in Resend |
-| `NEXT_PUBLIC_SITE_URL` | Optional | Canonical URL for Open Graph, `sitemap.ts`, `robots.ts` |
-| `NEXT_PUBLIC_API_BASE_URL` | Optional | Base URL for `src/utils/axiosInstance.ts` (defaults to same-origin) |
-
-If the Resend variables are missing, `POST /api/enquiry` will return an error state and
-never claim success.
+`netlify.toml` defines `command = "npm run build"`. Set `RESEND_API_KEY`,
+`ENQUIRY_TO_EMAIL`, `ENQUIRY_FROM_EMAIL`, and `NEXT_PUBLIC_SITE_URL` in Netlify
+project environment variables before expecting live enquiry emails to deliver.
 
 ## Remaining `TODO:` items
 
-Unknown client facts to collect before launch (will live in `src/content/site.ts`):
+Unknown client facts in [`src/content/site.ts`](./src/content/site.ts) (contact links
+and social icons with `TODO:` values are automatically hidden in the UI):
 
-- `TODO:` Company founding year and full company story
-- `TODO:` Physical street address (and map embed/coordinates for `/contact`)
-- `TODO:` Phone number
-- `TODO:` Public contact email
-- `TODO:` Business hours
-- `TODO:` Social media URLs
-- `TODO:` Confirmed product categories and descriptions
-- `TODO:` Confirmed services list and process steps
-- `TODO:` Production domain (`NEXT_PUBLIC_SITE_URL`) and Resend sender/recipient emails
-- `TODO:` Confirmation on whether `assets/ceo_david_smith.png` and `assets/logo_small_for_animation.png` should be used or kept strictly out of `public/`
-
-## Current project map (starter state)
-
-```text
-assets/
-├── ceo_david_smith.png
-├── logo_big.png
-└── logo_small_for_animation.png
-src/
-├── app/
-│   ├── api/health/route.ts    # Typed GET health-check handler
-│   ├── favicon.ico
-│   ├── globals.css            # Current starter tokens (to be replaced)
-│   ├── layout.tsx             # Current starter layout (to be replaced)
-│   └── page.tsx               # Current starter page (to be replaced)
-├── components/
-│   ├── layout/                # Starter Navbar and Footer (to be replaced)
-│   └── theme/                 # Starter ThemeToggle (to be replaced)
-├── types/api.ts               # Shared API response types
-└── utils/axiosInstance.ts     # Shared Axios client
-```
+- `TODO:` Company founding year and verified history milestones
+- `TODO:` Physical street address and Google Maps embed URL (`contact.address`, `contact.mapEmbedUrl`)
+- `TODO:` Public phone number (`contact.phone`)
+- `TODO:` Public contact email (`contact.email`)
+- `TODO:` Business hours (`contact.hours`)
+- `TODO:` Social media URLs (LinkedIn, X, Facebook, Instagram, YouTube)
+- `TODO:` Final product categories/SKUs confirmed by David Smith
+- `TODO:` Final services and process steps confirmed by David Smith
+- `TODO:` Live Resend API key, verified sender domain, and destination email env vars
 
 ## Documentation
 
-- [`CLIENT.md`](./CLIENT.md) — client specification and acceptance criteria (source of truth).
-- [`PLAN.md`](./PLAN.md) — phased Epic → Tasks → Subtasks implementation plan.
-- [`TASKS.md`](./TASKS.md) — implementation checklist and verification status.
-- [`AGENTS.md`](./AGENTS.md) — contribution rules and code ownership.
-- [`CLAUDE.md`](./CLAUDE.md) — coding and architecture conventions.
-- [`REPORT.md`](./REPORT.md) — status log, baseline audit, and verification results.
+- [`CLIENT.md`](./CLIENT.md) — client specification (source of truth).
+- [`PLAN.md`](./PLAN.md) — phased implementation plan.
+- [`TASKS.md`](./TASKS.md) — implementation and verification checklist.
+- [`AGENTS.md`](./AGENTS.md) — contribution guide and code ownership.
+- [`CLAUDE.md`](./CLAUDE.md) — coding and project conventions.
+- [`REPORT.md`](./REPORT.md) — verification results and deployment log.
 - [`ai_context/README.md`](./ai_context/README.md) — concise AI project context.

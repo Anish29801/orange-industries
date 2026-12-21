@@ -5,14 +5,17 @@ import { Moon, Sun } from "lucide-react";
 
 type Theme = "light" | "dark";
 
-const themeStorageKey = "luma-theme";
-const themeChangeEvent = "luma-theme-change";
+export const THEME_STORAGE_KEY = "orange-industries-theme";
+const THEME_CHANGE_EVENT = "orange-industries-theme-change";
 
 function getThemeSnapshot(): Theme {
-  const explicitTheme = document.documentElement.dataset.theme;
+  if (typeof document === "undefined") {
+    return "light";
+  }
 
-  if (explicitTheme === "light" || explicitTheme === "dark") {
-    return explicitTheme;
+  const explicit = document.documentElement.dataset.theme;
+  if (explicit === "light" || explicit === "dark") {
+    return explicit;
   }
 
   return window.matchMedia("(prefers-color-scheme: dark)").matches
@@ -20,66 +23,86 @@ function getThemeSnapshot(): Theme {
     : "light";
 }
 
-function subscribeToThemeChanges(onChange: () => void) {
-  const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+function subscribe(onChange: () => void) {
+  const mq = window.matchMedia("(prefers-color-scheme: dark)");
+
   const onStorage = (event: StorageEvent) => {
-    if (event.key !== themeStorageKey && event.key !== null) {
+    if (event.key !== THEME_STORAGE_KEY && event.key !== null) {
       return;
     }
 
-    const savedTheme = window.localStorage.getItem(themeStorageKey);
-    if (savedTheme === "light" || savedTheme === "dark") {
-      document.documentElement.dataset.theme = savedTheme;
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === "light" || saved === "dark") {
+      document.documentElement.dataset.theme = saved;
     } else {
       delete document.documentElement.dataset.theme;
     }
     onChange();
   };
 
-  window.addEventListener(themeChangeEvent, onChange);
+  window.addEventListener(THEME_CHANGE_EVENT, onChange);
   window.addEventListener("storage", onStorage);
-  colorScheme.addEventListener("change", onChange);
+  mq.addEventListener("change", onChange);
 
   return () => {
-    window.removeEventListener(themeChangeEvent, onChange);
+    window.removeEventListener(THEME_CHANGE_EVENT, onChange);
     window.removeEventListener("storage", onStorage);
-    colorScheme.removeEventListener("change", onChange);
+    mq.removeEventListener("change", onChange);
   };
 }
 
 export function ThemeToggle() {
-  const theme = useSyncExternalStore(subscribeToThemeChanges, getThemeSnapshot, () => "light");
+  const theme = useSyncExternalStore(subscribe, getThemeSnapshot, () => "light");
+  const hydrated = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
   useEffect(() => {
-    const savedTheme = window.localStorage.getItem(themeStorageKey);
-    if (savedTheme === "light" || savedTheme === "dark") {
-      document.documentElement.dataset.theme = savedTheme;
-    } else {
-      delete document.documentElement.dataset.theme;
+    try {
+      const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.dataset.theme = saved;
+      } else {
+        delete document.documentElement.dataset.theme;
+      }
+    } catch {
+      // Ignore storage access errors in restricted browsing contexts.
     }
-    window.dispatchEvent(new Event(themeChangeEvent));
+    window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
   }, []);
 
-  function toggleTheme() {
-    const nextTheme = theme === "light" ? "dark" : "light";
-
-    document.documentElement.dataset.theme = nextTheme;
-    window.localStorage.setItem(themeStorageKey, nextTheme);
-    window.dispatchEvent(new Event(themeChangeEvent));
+  function handleToggle() {
+    const next: Theme = theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = next;
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, next);
+    } catch {
+      // Ignore storage access errors.
+    }
+    window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
   }
+
+  const label = hydrated
+    ? theme === "light"
+      ? "Switch to dark theme"
+      : "Switch to light theme"
+    : "Toggle color theme";
 
   return (
     <button
-      className="theme-toggle"
       type="button"
-      onClick={toggleTheme}
-      aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-      aria-pressed={theme === "dark"}
+      onClick={handleToggle}
+      aria-label={label}
+      aria-pressed={hydrated ? theme === "dark" : undefined}
+      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-foreground transition-colors hover:border-brand hover:bg-brand-soft hover:text-brand-text"
     >
-      <span className="toggle-icon" aria-hidden="true">
-        {theme === "light" ? <Moon size={19} /> : <Sun size={19} />}
-      </span>
-      <span>Use {theme === "light" ? "dark" : "light"} mode</span>
+      {hydrated && theme === "dark" ? (
+        <Sun size={19} aria-hidden="true" />
+      ) : (
+        <Moon size={19} aria-hidden="true" />
+      )}
     </button>
   );
 }
