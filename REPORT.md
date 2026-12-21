@@ -1,41 +1,43 @@
 # Project status & change report
 
-## Current session — Repository setup & documentation sync
+## Delivered
 
-- **Public GitHub repo created:** `https://github.com/Anish29801/orange-industries`
-- **Local Git initialized:** branch `main`, remote `origin` pointing to
-  `https://github.com/Anish29801/orange-industries.git`.
-- **Client brief read:** [`CLIENT.md`](./CLIENT.md) (Orange Industries, Owner: David Smith).
-- **Local assets inspected:**
-  - `assets/logo_big.png` — `1536×1024` RGBA; content bbox (`alpha>10`) is `(42, 266, 1505, 781)`.
-  - `assets/logo_small_for_animation.png` — `1254×1254` RGBA; content bbox (`alpha>10`) is `(79, 109, 1199, 1104)`.
-  - `assets/ceo_david_smith.png` — `1254×1254` RGB portrait.
-- **Documentation reconciled** to `CLIENT.md`:
-  - `README.md`
-  - `AGENTS.md`
-  - `CLAUDE.md`
-  - `PLAN.md` (draft awaiting user approval before code edits)
-  - `TASKS.md`
-  - `REPORT.md`
-  - `ai_context/README.md`
+- **Public GitHub repository:** [`Anish29801/orange-industries`](https://github.com/Anish29801/orange-industries) (`main` baseline + `feature/orange-industries-site`).
+- **Live Netlify deployment:** [`https://orange-industries.netlify.app`](https://orange-industries.netlify.app) (`netlify-cli`, `netlify.toml`, `NEXT_PUBLIC_SITE_URL` set).
+- **Assets & icons:**
+  - `public/logo.png` — trimmed from `assets/logo_big.png` (`1495×547` RGBA, pure orange `#FD5400` on transparent background).
+  - `src/app/favicon.ico` (multi-size: `16, 24, 32, 48, 64, 128, 256 px`), `src/app/icon.png` (`512×512`), and `src/app/apple-icon.png` (`180×180`) generated from `assets/logo_small_for_animation.png`.
+  - `public/ceo-david-smith.png` (`800×800`) — approved local portrait exception for `/about`.
+- **Application implemented:**
+  - Next.js 16.2.12 (App Router), React 19, TypeScript (`strict`), Tailwind CSS v4, `Manrope`, `lucide-react`, `resend`, `zod`, `axios`. Removed unused `three`.
+  - Routes: `/`, `/about`, `/products`, `/services`, `/contact`, `not-found.tsx`, `sitemap.ts`, `robots.ts`, `GET /api/health`, `POST /api/enquiry`.
+  - 16 HTTP-200 and visually verified `images.unsplash.com` industrial photos in `src/content/images.ts`.
+  - Light/dark theme tokens, inline pre-paint anti-FOUC script, icon-only Sun/Moon toggle (`aria-label`, zero visible text).
+  - Sticky `Navbar` (About, Products, Services, Contact — no "Home" link, accessible mobile drawer) and 8-part `Footer` (hides `TODO:` links/socials, back-to-top).
+  - Shared `EnquiryForm` + `EnquiryPopup` (1.5 s delay, once/session, skipped on `/contact` & 404, focus trap, scroll lock, Esc/backdrop close, focus restore).
+  - Single CSS-3D `GlobeGallery` adapted from `Anish29801/3d_animations` @ `0800dc0` (ref transforms, `IntersectionObserver` + `visibilitychange` pause, reduced motion respected without disabling manual spin toggle, `touch-action: pan-y`, 12 industrial images, click → `/products`).
 
-## Codebase state (unchanged in this session)
+## Issues caught and resolved during QA & deploy
 
-The `src/` directory still contains the original `luma-fresh-nextjs-template` starter
-(single-page theme toggle, `GET /api/health`, `axiosInstance.ts`). No application code,
-dependencies, or assets were modified yet because the implementation plan is pending
-approval.
-
-## Notable discrepancies flagged in `PLAN.md`
-
-1. `CLIENT.md` §8 says only the logo and favicon are local, while `assets/` includes
-   `ceo_david_smith.png` and `logo_small_for_animation.png`.
-2. `.gitignore` currently ignores `.env*` globally — will need `!.env.example` when
-   adding `.env.example`.
-3. `package.json` includes `three` (unused for the CSS-3D globe) and lacks `resend`.
+1. **ESLint `react-hooks/set-state-in-effect` (3 errors):** replaced with `key={defaultInterest}` in `EnquiryPopup`, `useSyncExternalStore` in `GlobeGallery`, and pathname-derived drawer state in `Navbar`.
+2. **Mobile `Enquire` button visible at 360px:** moved `.btn-brand` / `.btn-secondary` / `.logo-panel` into `@layer components` so Tailwind `hidden md:inline-flex` works properly.
+3. **3D globe vertical card clipping:** adjusted desktop radius (`232`) and vertical factor (`0.72`); verified `globeClip: 0` across all 4 viewports.
+4. **Dark mode logo white box:** per user feedback overriding `CLIENT.md` §3, removed the white panel from `.logo-panel` / `.logo-panel-always` so the pure orange transparent logo sits cleanly on `#0F0F12` and `#0A0A0D`.
+5. **3D globe animation feel:** increased auto-rotation speed (`13 → 22 deg/s`), added drag/click hint, and kept the Spin button enabled even when `prefers-reduced-motion: reduce` is active. Verified live motion on equatorial card #4 (`EQUATORIAL_ANIMATING: true`).
+6. **Netlify `onPostBuild` `Failed publishing static content`:** caused by an old `orange_industries` `next dev` server holding a Windows lock on `.next` (plus parent lockfile warning fixed via `outputFileTracingRoot` and `turbopack.root` in `next.config.ts`). Added `.netlify/**` to `eslint.config.mjs` `globalIgnores`.
 
 ## Verification
 
-No lint/typecheck/build commands were run in this documentation-only step. Full
-validation gates (`npm run lint`, `npx tsc --noEmit`, `npm run build`, browser checks at
-360 / 768 / 1024 / 1440 px) are tracked in [`TASKS.md`](./TASKS.md).
+- `npm run lint` — passed (`0` errors, `0` warnings).
+- `npx tsc --noEmit` — passed.
+- `npm run build` — passed (zero warnings).
+- Local `POST /api/enquiry` checks — invalid (`400`), honeypot (`400`), missing Resend env vars (`503`), rate limit (`429` + `Retry-After: 900`).
+- Local Playwright responsiveness matrix — **6 routes × 4 viewports (`360`, `768`, `1024`, `1440 px`) = 0 issues**, 0 broken images, 0 console errors, `globeClip: 0`, `MOBILE_DRAWER_HAS_HOME: false`.
+- Local dark-mode audit across all 6 routes + popup — all pages rendered `#0F0F12` / `#1A1A1F` / `#F4F4F5` with clean `dark → light → dark` toggle cycle.
+- Live Netlify smoke test (`https://orange-industries.netlify.app`) — running / recorded in final response.
+
+## Pending items
+
+- Configure `RESEND_API_KEY`, `ENQUIRY_TO_EMAIL`, and `ENQUIRY_FROM_EMAIL` in Netlify env vars and send a real test enquiry email.
+- Replace remaining `TODO:` factual fields in `src/content/site.ts` (see `README.md`).
+- Optional: run Lighthouse mobile audit against the live URL.
